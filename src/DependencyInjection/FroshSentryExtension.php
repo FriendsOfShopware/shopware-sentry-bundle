@@ -60,6 +60,8 @@ class FroshSentryExtension extends Extension
                 '%frosh_sentry.report_customer_number%',
                 '%shopware.http.cache.enabled%',
                 '%shopware.cache.invalidation.http_cache%',
+                $config['allowUrls'] ?? [],
+                $config['denyUrls'] ?? [],
             ])
             ->addTag('kernel.event_subscriber');
     }
