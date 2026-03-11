@@ -23,6 +23,8 @@ class StorefrontPageSubscriber implements EventSubscriberInterface
 
     /**
      * @param list<string> $httpCacheInvalidationStates
+     * @param list<string> $allowUrls
+     * @param list<string> $denyUrls
      */
     public function __construct(
         private readonly Options $sentryOptions,

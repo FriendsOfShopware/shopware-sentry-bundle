@@ -18,7 +18,7 @@ class FroshSentryExtension extends Extension
      */
     public function load(array $configs, ContainerBuilder $container): void
     {
-        /** @var array{report_scheduled_tasks: bool, report_customer_number: bool, scheduled_tasks: array{checkin_margin: int|null, max_runtime: int|null, failure_issue_threshold: int|null, recovery_threshold: int|null}, storefront?: array{enabled: bool, javascript_sdk_version: string, replay_recording?: array{enabled: bool, sample_rate: float}, tracing?: array{enabled: bool, sample_rate: float}}} $config */
+        /** @var array{report_scheduled_tasks: bool, report_customer_number: bool, scheduled_tasks: array{checkin_margin: int|null, max_runtime: int|null, failure_issue_threshold: int|null, recovery_threshold: int|null}, storefront?: array{enabled: bool, javascript_sdk_version: string, allowUrls?: list<string>, denyUrls?: list<string>, replay_recording?: array{enabled: bool, sample_rate: float}, tracing?: array{enabled: bool, sample_rate: float}}} $config */
         $config = $this->processConfiguration($this->getConfiguration($configs, $container), $configs);
 
         $container->setParameter('frosh_sentry.report_scheduled_tasks', $config['report_scheduled_tasks']);
@@ -40,7 +40,7 @@ class FroshSentryExtension extends Extension
     }
 
     /**
-     * @param array{enabled?: bool, javascript_sdk_version?: string, replay_recording?: array{enabled?: bool, sample_rate?: float}, tracing?: array{enabled?: bool, sample_rate?: float}} $config
+     * @param array{enabled?: bool, javascript_sdk_version?: string, allowUrls?: list<string>, denyUrls?: list<string>, replay_recording?: array{enabled?: bool, sample_rate?: float}, tracing?: array{enabled?: bool, sample_rate?: float}} $config
      */
     private function registerStorefrontConfiguration(array $config, ContainerBuilder $container): void
     {
