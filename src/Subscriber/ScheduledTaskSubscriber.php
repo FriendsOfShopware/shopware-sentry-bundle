@@ -36,6 +36,8 @@ class ScheduledTaskSubscriber implements EventSubscriberInterface
         private readonly bool $reportScheduledTasks,
         private readonly ?int $checkinMargin = null,
         private readonly ?int $maxRuntime = null,
+        private readonly ?int $failureIssueThreshold = null,
+        private readonly ?int $recoveryThreshold = null,
     ) {}
 
     public static function getSubscribedEvents(): array
@@ -133,7 +135,14 @@ class ScheduledTaskSubscriber implements EventSubscriberInterface
         $interval = max(1, (int) ($scheduledTask->getRunInterval() / 60));
         $monitorSchedule = MonitorSchedule::interval($interval, MonitorScheduleUnit::minute());
 
-        return new MonitorConfig($monitorSchedule, $this->checkinMargin, $this->maxRuntime);
+        return new MonitorConfig(
+            $monitorSchedule,
+            $this->checkinMargin,
+            $this->maxRuntime,
+            null,
+            $this->failureIssueThreshold,
+            $this->recoveryThreshold,
+        );
     }
 
     private function fetchScheduledTaskCollection(): void
