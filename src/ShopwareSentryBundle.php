@@ -45,6 +45,8 @@ class ShopwareSentryBundle extends Bundle
             ->addArgument('%frosh_sentry.report_scheduled_tasks%')
             ->addArgument('%frosh_sentry.scheduled_tasks.checkin_margin%')
             ->addArgument('%frosh_sentry.scheduled_tasks.max_runtime%')
+            ->addArgument('%frosh_sentry.scheduled_tasks.failure_issue_threshold%')
+            ->addArgument('%frosh_sentry.scheduled_tasks.recovery_threshold%')
             ->addTag('kernel.event_subscriber');
 
         $container

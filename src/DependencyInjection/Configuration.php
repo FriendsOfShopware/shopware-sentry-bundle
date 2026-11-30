@@ -24,6 +24,8 @@ class Configuration implements ConfigurationInterface
                     ->children()
                         ->integerNode('checkin_margin')->defaultNull()->min(1)->end()
                         ->integerNode('max_runtime')->defaultNull()->min(1)->end()
+                        ->integerNode('failure_issue_threshold')->defaultNull()->min(1)->end()
+                        ->integerNode('recovery_threshold')->defaultNull()->min(1)->end()
                     ->end()
                 ->end()
                 ->arrayNode('storefront')

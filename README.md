@@ -68,6 +68,10 @@ frosh_sentry:
         checkin_margin: 5
         # Optional: minutes a run may take before Sentry marks it as timed out. Defaults to Sentry's monitor default.
         max_runtime: 30
+        # Optional: consecutive failed check-ins before Sentry creates an issue. Defaults to Sentry's monitor default. Requires sentry/sentry >= 4.4.
+        failure_issue_threshold: 3
+        # Optional: consecutive successful check-ins before Sentry resolves the issue. Defaults to Sentry's monitor default. Requires sentry/sentry >= 4.4.
+        recovery_threshold: 3
     storefront:
         # optional: if you want track errors occurs within the browser (javascript/cors/csp)
         enabled: true
