@@ -13,12 +13,8 @@ use Frosh\SentryBundle\Subscriber\ScheduledTaskSubscriber;
 use Shopware\Core\Framework\Bundle;
 use Shopware\Core\System\SalesChannel\Event\SalesChannelContextCreatedEvent;
 use Symfony\Component\Config\FileLocator;
-use Symfony\Component\Config\Loader\DelegatingLoader;
-use Symfony\Component\Config\Loader\LoaderResolver;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
-use Symfony\Component\DependencyInjection\Loader\DirectoryLoader;
-use Symfony\Component\DependencyInjection\Loader\GlobFileLoader;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -78,16 +74,7 @@ class ShopwareSentryBundle extends Bundle
 
     private function loadConfiguration(ContainerBuilder $container): void
     {
-        $locator = new FileLocator('Resources/config');
-        $resolver = new LoaderResolver([
-            new YamlFileLoader($container, $locator),
-            new GlobFileLoader($container, $locator),
-            new DirectoryLoader($container, $locator),
-        ]);
-
-        $configLoader = new DelegatingLoader($resolver);
-        $confDir = \rtrim($this->getPath(), '/') . '/Resources/config';
-        $configLoader->load($confDir . '/{packages}/*.yaml', 'glob');
-
+        $loader = new YamlFileLoader($container, new FileLocator(__DIR__ . '/Resources/config/packages'));
+        $loader->load('sentry.yaml');
     }
 }

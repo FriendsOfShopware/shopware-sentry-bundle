@@ -7,35 +7,28 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class FilterShopwareExceptionIgnoresSubscriber implements EventSubscriberInterface
 {
+    /**
+     * @param array<string, array{log_level?: string|null}> $exceptions
+     */
+    public function __construct(private readonly array $exceptions) {}
 
-    public function __construct(private readonly array $shopwareExceptionConfig)
-    {
-    }
-
-    public static function getSubscribedEvents()
+    public static function getSubscribedEvents(): array
     {
         return [
             FilterExceptionEvent::class => 'filterSentryExceptions',
         ];
     }
 
-
     public function filterSentryExceptions(FilterExceptionEvent $event): void
     {
-        $filteredExceptions = [];
-        foreach ($event->getExceptions() as $exception) {
+        $thrownException = $event->getExceptions()[0] ?? null;
 
-            $exceptionLogLevel = $this->shopwareExceptionConfig[$exception->getType()]['log_level'] ?? null;
-
-            if ($exceptionLogLevel === 'notice') {
-                continue;
-            }
-
-            $filteredExceptions[] = $exception;
+        if ($thrownException === null) {
+            return;
         }
 
-        $event->setExceptions($filteredExceptions);
-
-
+        if (($this->exceptions[$thrownException->getType()]['log_level'] ?? null) === 'notice') {
+            $event->setExceptions([]);
+        }
     }
 }
