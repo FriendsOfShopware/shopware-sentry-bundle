@@ -2,12 +2,12 @@
 
 namespace Frosh\SentryBundle\Listener;
 
-use Sentry\State\Scope;
+use Sentry\State\IsolationScope;
 use Shopware\Core\System\SalesChannel\Event\SalesChannelContextCreatedEvent;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Symfony\Contracts\Service\ResetInterface;
 
-use function Sentry\configureScope;
+use function Sentry\configureIsolationScope;
 
 class SalesChannelContextListener implements ResetInterface
 {
@@ -23,14 +23,14 @@ class SalesChannelContextListener implements ResetInterface
 
         if (!$this->registered) {
             $this->registered = true;
-            configureScope([$this, 'configureScopeWithContext']);
+            configureIsolationScope([$this, 'configureScopeWithContext']);
         }
     }
 
     /**
      * @internal
      */
-    public function configureScopeWithContext(Scope $scope): void
+    public function configureScopeWithContext(IsolationScope $scope): void
     {
         if ($this->context === null) {
             return;
@@ -57,5 +57,6 @@ class SalesChannelContextListener implements ResetInterface
     public function reset(): void
     {
         $this->context = null;
+        $this->registered = false;
     }
 }

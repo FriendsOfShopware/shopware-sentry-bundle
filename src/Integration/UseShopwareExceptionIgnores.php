@@ -4,7 +4,7 @@ namespace Frosh\SentryBundle\Integration;
 
 use Sentry\Event;
 use Sentry\Integration\IntegrationInterface;
-use Sentry\State\Scope;
+use Sentry\SentrySdk;
 
 class UseShopwareExceptionIgnores implements IntegrationInterface
 {
@@ -17,7 +17,7 @@ class UseShopwareExceptionIgnores implements IntegrationInterface
     {
         $exceptions = $this->exceptions;
 
-        Scope::addGlobalEventProcessor(function (Event $event) use ($exceptions): ?Event {
+        SentrySdk::getGlobalScope()->addEventProcessor(function (Event $event) use ($exceptions): ?Event {
             $eventExceptions = $event->getExceptions()[0] ?? null;
 
             if ($eventExceptions === null) {

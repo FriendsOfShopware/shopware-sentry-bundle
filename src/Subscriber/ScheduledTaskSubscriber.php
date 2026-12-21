@@ -81,7 +81,7 @@ class ScheduledTaskSubscriber implements EventSubscriberInterface
                 continue;
             }
 
-            $scheduledTask = $this->scheduledTaskCollection?->get($scheduledTaskId);
+            $scheduledTask = $this->scheduledTaskCollection->get($scheduledTaskId);
             if (!$scheduledTask instanceof ScheduledTaskEntity) {
                 continue;
             }

@@ -20,7 +20,7 @@ class SentryProfiler implements ProfilerInterface
      */
     public function start(string $title, string $category, array $tags): void
     {
-        $parent = SentrySdk::getCurrentHub()->getSpan();
+        $parent = SentrySdk::getIsolationScope()->getSpan();
 
         if ($parent === null) {
             return;
@@ -32,7 +32,7 @@ class SentryProfiler implements ProfilerInterface
 
         $span = $parent->startChild($context);
 
-        SentrySdk::getCurrentHub()->setSpan($span);
+        SentrySdk::getIsolationScope()->setSpan($span);
 
         $this->spans[$title][] = $span;
         $this->previousSpans[] = $parent;
@@ -44,6 +44,6 @@ class SentryProfiler implements ProfilerInterface
             array_pop($this->spans[$title])->finish();
         }
 
-        SentrySdk::getCurrentHub()->setSpan(array_pop($this->previousSpans));
+        SentrySdk::getIsolationScope()->setSpan(array_pop($this->previousSpans));
     }
 }
