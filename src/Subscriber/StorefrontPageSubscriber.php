@@ -23,6 +23,8 @@ class StorefrontPageSubscriber implements EventSubscriberInterface
 
     /**
      * @param list<string> $httpCacheInvalidationStates
+     * @param list<string> $allowUrls
+     * @param list<string> $denyUrls
      */
     public function __construct(
         private readonly Options $sentryOptions,
@@ -34,6 +36,8 @@ class StorefrontPageSubscriber implements EventSubscriberInterface
         private readonly bool $reportCustomerNumber,
         private readonly bool $httpCacheEnabled,
         private readonly array $httpCacheInvalidationStates,
+        private readonly array $allowUrls,
+        private readonly array $denyUrls,
     ) {}
 
     public static function getSubscribedEvents(): array
@@ -70,6 +74,8 @@ class StorefrontPageSubscriber implements EventSubscriberInterface
                 'enabled' => $this->tracingEnabled,
                 'sample_rate' => $this->tracingSampleRate,
             ],
+            'allowUrls' => $this->allowUrls,
+            'denyUrls' => $this->denyUrls,
             'release' => $this->sentryOptions->getRelease(),
             'environment' => $this->sentryOptions->getEnvironment(),
             'user' => $this->getUser($event),

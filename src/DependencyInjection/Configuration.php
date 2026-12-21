@@ -6,7 +6,6 @@ namespace Frosh\SentryBundle\DependencyInjection;
 
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
-use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 
 class Configuration implements ConfigurationInterface
 {
@@ -33,6 +32,12 @@ class Configuration implements ConfigurationInterface
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->booleanNode('enabled')->defaultFalse()->end()
+                        ->arrayNode('allowUrls')
+                            ->scalarPrototype()->end()
+                        ->end()
+                        ->arrayNode('denyUrls')
+                            ->scalarPrototype()->end()
+                        ->end()
                         ->arrayNode('replay_recording')
                             ->addDefaultsIfNotSet()
                             ->children()
