@@ -44,6 +44,21 @@ export async function waitForError(value: string): Promise<SentryEvent> {
     await expect.poll(async () => (await errorsWithMarker(value)).length, { timeout: 15_000 }).toBe(1);
 
     const [summary] = await errorsWithMarker(value);
+
+    return eventPayload(summary);
+}
+
+/**
+ * Waits until Sentry received more error events containing the text than before and returns the newest one's payload.
+ * For errors whose message the test cannot put a marker into.
+ */
+export async function waitForNewError(value: string, before: number): Promise<SentryEvent> {
+    await expect.poll(async () => (await errorsWithMarker(value)).length, { timeout: 15_000 }).toBeGreaterThan(before);
+
+    return eventPayload((await errorsWithMarker(value)).at(-1)!);
+}
+
+async function eventPayload(summary: EventSummary): Promise<SentryEvent> {
     // The envelope is [header, [[item header, item payload], ...]]
     const { envelope } = await sentryJson<{ envelope: [unknown, [{ type: string }, SentryEvent][]] }>(
         'event',
