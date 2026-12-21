@@ -2,7 +2,7 @@
 
 namespace Frosh\SentryBundle\Listener;
 
-use Sentry\State\HubInterface;
+use Sentry\SentryBundle\Sentry;
 use Shopware\Storefront\Framework\Routing\RequestTransformer;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 
@@ -11,11 +11,11 @@ use Symfony\Component\HttpKernel\Event\RequestEvent;
  */
 class FixRequestUrlListener
 {
-    public function __construct(private readonly HubInterface $hub) {}
+    public function __construct(private readonly Sentry $sentry) {}
 
     public function __invoke(RequestEvent $event): void
     {
-        $span = $this->hub->getSpan();
+        $span = $this->sentry->getSpan();
 
         if ($span === null) {
             return;

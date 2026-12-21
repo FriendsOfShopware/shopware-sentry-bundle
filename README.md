@@ -8,6 +8,8 @@ This plugin integrates the [Sentry](https://sentry.io) error tracking service in
 composer require "frosh/sentry-bundle:*" "sentry/sentry-symfony:*"
 ```
 
+This version requires `sentry/sentry-symfony` 6. Use `frosh/sentry-bundle` 0.5 with `sentry/sentry-symfony` 4 or 5.
+
 Then, in `config/bundles.php` add
 
 ```php

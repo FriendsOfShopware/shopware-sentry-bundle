@@ -6,7 +6,7 @@
     "homepage": "https://friendsofshopware.com",
     "license": "MIT",
     "require": {
-        "sentry/sentry-symfony": "^4.0 || ^5.0",
+        "sentry/sentry-symfony": "^6.0",
         "shopware/core": "~6.4.20 || ~6.5.0 || ~6.6.0 || ~6.7.0",
         "shopware/storefront": "~6.4.20 || ~6.5.0 || ~6.6.0 || ~6.7.0"
     },

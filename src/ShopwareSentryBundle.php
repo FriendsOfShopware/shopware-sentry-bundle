@@ -15,7 +15,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
 use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
-use Sentry\State\HubInterface;
+use Sentry\SentryBundle\Sentry;
 
 class ShopwareSentryBundle extends Bundle
 {
@@ -29,7 +29,7 @@ class ShopwareSentryBundle extends Bundle
 
         $container
             ->register(FixRequestUrlListener::class)
-            ->addArgument(new Reference(HubInterface::class))
+            ->addArgument(new Reference(Sentry::class))
             ->addTag('kernel.event_listener', ['event' => RequestEvent::class, 'method' => '__invoke', 'priority' => 3]);
 
         $container
