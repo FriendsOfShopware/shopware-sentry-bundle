@@ -1,0 +1,74 @@
+name: E2E
+
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+
+jobs:
+  e2e:
+    name: Shopware ${{ matrix.shopware }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shopware: ['6.6.*', '6.7.*']
+    services:
+      database:
+        image: mariadb:11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: shopware
+        ports:
+          - 3306:3306
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, gd, zip, pdo_mysql, sodium
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/e2e/package-lock.json
+
+      - name: Install Shopware with the bundle
+        run: tests/e2e/setup.sh
+        env:
+          SHOPWARE_VERSION: ${{ matrix.shopware }}
+          DATABASE_URL: mysql://root:root@127.0.0.1:3306/shopware
+
+      - name: Install Playwright
+        working-directory: tests/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Run tests with blocking storefront SDK
+        working-directory: tests/e2e
+        run: npm test
+        env:
+          E2E_DEFER: '0'
+
+      - name: Run tests with deferred storefront SDK
+        if: ${{ !cancelled() }}
+        working-directory: tests/e2e
+        run: npm test -- --output test-results-defer
+        env:
+          E2E_DEFER: '1'
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: playwright-${{ strategy.job-index }}
+          path: |
+            tests/e2e/playwright-report
+            tests/e2e/test-results*
+            tests/e2e/shop/var/log
+          retention-days: 7

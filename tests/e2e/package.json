@@ -1,0 +1,13 @@
+{
+    "name": "frosh-sentry-bundle-e2e",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "node run.mjs"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.66.1",
+        "@types/node": "^24.0.0",
+        "sentry": "4.9.0"
+    }
+}

@@ -1,0 +1,16 @@
+parameters:
+    env(FROSH_SENTRY_E2E_DEFER): false
+
+sentry:
+    dsn: '%env(SENTRY_DSN)%'
+    options:
+        environment: e2e
+        release: e2e-release
+        integrations:
+            - 'Frosh\SentryBundle\Integration\UseShopwareExceptionIgnores'
+
+frosh_sentry:
+    report_customer_number: true
+    storefront:
+        enabled: true
+        defer: '%env(bool:FROSH_SENTRY_E2E_DEFER)%'
