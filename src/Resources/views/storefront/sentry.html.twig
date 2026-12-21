@@ -1,7 +1,10 @@
 {% if sentry %}
     {% block sentry %}
-        <script src="{{ sentry.javascript_src }}"></script>
+        <script src="{{ sentry.javascript_src }}"{% if sentry.defer %} defer id="frosh-sentry-sdk"{% endif %}></script>
         <script>
+            {% if sentry.defer -%}
+            document.getElementById('frosh-sentry-sdk').addEventListener('load', function () {
+            {% endif -%}
             Sentry.init({
                 dsn: '{{ sentry.dsn }}',
                 release: '{{ sentry.release }}',
@@ -48,6 +51,9 @@
             });
             {% if sentry.user -%}
             Sentry.setUser({ username: '{{ sentry.user.username|e('js') }}' });
+            {% endif -%}
+            {% if sentry.defer -%}
+            });
             {% endif -%}
         </script>
     {% endblock %}
