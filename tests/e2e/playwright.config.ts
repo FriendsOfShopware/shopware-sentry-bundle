@@ -26,6 +26,8 @@ export default defineConfig({
         env: {
             PHP_CLI_SERVER_WORKERS: '4',
             SENTRY_DSN: process.env.SENTRY_DSN,
+            // Nothing listens on port 1, so sending mails fails, see tests/mail.spec.ts
+            MAILER_DSN: 'smtp://user:invalid@127.0.0.1:1',
             FROSH_SENTRY_E2E_DEFER: process.env.E2E_DEFER === '1' ? '1' : '0',
         },
     },

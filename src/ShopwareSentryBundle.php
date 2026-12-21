@@ -2,6 +2,8 @@
 
 namespace Frosh\SentryBundle;
 
+use Composer\InstalledVersions;
+use Composer\Semver\VersionParser;
 use Frosh\SentryBundle\DependencyInjection\FroshSentryExtension;
 use Frosh\SentryBundle\Instrumentation\SentryProfiler;
 use Frosh\SentryBundle\Integration\UseShopwareExceptionIgnores;
@@ -9,6 +11,7 @@ use Frosh\SentryBundle\Listener\FixRequestUrlListener;
 use Frosh\SentryBundle\Listener\SalesChannelContextListener;
 use Frosh\SentryBundle\Subscriber\FilterShopwareExceptionIgnoresSubscriber;
 use Frosh\SentryBundle\Subscriber\FlowLogSubscriber;
+use Frosh\SentryBundle\Subscriber\MailFailedSubscriber;
 use Frosh\SentryBundle\Subscriber\ScheduledTaskSubscriber;
 use Shopware\Core\Framework\Bundle;
 use Shopware\Core\System\SalesChannel\Event\SalesChannelContextCreatedEvent;
@@ -63,6 +66,13 @@ class ShopwareSentryBundle extends Bundle
         $container
             ->register(FlowLogSubscriber::class)
             ->addTag('kernel.event_subscriber');
+
+        // Shopware 6.7.1+ reports mail transport errors with the mail.sent.error flow event, see FlowLogSubscriber
+        if (InstalledVersions::satisfies(new VersionParser(), 'shopware/core', '<6.7.1.0')) {
+            $container
+                ->register(MailFailedSubscriber::class)
+                ->addTag('kernel.event_subscriber');
+        }
 
         $container->addCompilerPass(new CompilerPass\ExceptionConfigCompilerPass());
     }
