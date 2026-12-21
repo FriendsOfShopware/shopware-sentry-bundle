@@ -127,6 +127,15 @@ The customer number is personal data and is transferred to Sentry. Before you en
 basis for it, mention it in your privacy policy, have a data processing agreement with Sentry (or host Sentry
 yourself) and choose a suitable data retention.
 
+### Ignored exceptions
+
+The bundle adds some noisy exceptions (sales channel mapping, rate limiting, OAuth errors, unknown console commands) to
+`sentry.options.ignore_exceptions`. Your own `ignore_exceptions` entries are added to this list.
+
+With the `UseShopwareExceptionIgnores` integration, exceptions that Shopware configures with log level `notice` are
+not reported either. To filter events yourself, listen to `Frosh\SentryBundle\Integration\FilterExceptionEvent`: it
+contains the thrown exception first, followed by its previous exceptions. Set an empty list to drop the event.
+
 ### Test
 
 The sentry-symfony bundle provides a test command. Execute it!

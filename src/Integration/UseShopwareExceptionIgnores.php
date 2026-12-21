@@ -5,34 +5,31 @@ namespace Frosh\SentryBundle\Integration;
 use Sentry\Event;
 use Sentry\Integration\IntegrationInterface;
 use Sentry\SentrySdk;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 class UseShopwareExceptionIgnores implements IntegrationInterface
 {
-    /**
-     * @param array<string, array{log_level: string}> $exceptions
-     */
-    public function __construct(private readonly array $exceptions) {}
+    public function __construct(private readonly EventDispatcherInterface $eventDispatcher) {}
 
     public function setupOnce(): void
     {
-        $exceptions = $this->exceptions;
+        $eventDispatcher = $this->eventDispatcher;
 
-        SentrySdk::getGlobalScope()->addEventProcessor(function (Event $event) use ($exceptions): ?Event {
-            $eventExceptions = $event->getExceptions()[0] ?? null;
+        SentrySdk::getGlobalScope()->addEventProcessor(static function (Event $event) use ($eventDispatcher): ?Event {
+            $exceptions = $event->getExceptions();
 
-            if ($eventExceptions === null) {
+            if ($exceptions === []) {
                 return $event;
             }
 
-            $config = $exceptions[$eventExceptions->getType()] ?? [];
+            $exceptions = $eventDispatcher->dispatch(new FilterExceptionEvent(array_values($exceptions)))->getExceptions();
 
-            if (!isset($config['log_level'])) {
-                return $event;
-            }
-
-            if ($config['log_level'] === 'notice') {
+            // All exceptions were filtered out, drop the event entirely
+            if ($exceptions === []) {
                 return null;
             }
+
+            $event->setExceptions($exceptions);
 
             return $event;
         });
