@@ -1,0 +1,3 @@
+frosh_sentry_e2e:
+    resource: '@E2eBundle/'
+    type: attribute

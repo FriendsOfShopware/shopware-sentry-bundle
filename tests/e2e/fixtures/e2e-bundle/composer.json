@@ -1,0 +1,11 @@
+{
+    "name": "frosh/sentry-bundle-e2e",
+    "description": "Test-only routes for the frosh/sentry-bundle e2e tests",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Frosh\\SentryBundle\\E2e\\": "src/"
+        }
+    }
+}

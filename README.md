@@ -156,6 +156,31 @@ The sentry-symfony bundle provides a test command. Execute it!
 bin/console sentry:test
 ```
 
+## Development
+
+### E2E tests
+
+The Playwright tests in `tests/e2e` install a Shopware shop with this bundle and check what reaches Sentry, both from
+PHP and from the storefront. Sentry is replaced by a [Sentry Local](https://cli.sentry.dev/commands/local) session, so
+no Sentry account is needed. You need PHP, Composer, Node.js and a MySQL or MariaDB database:
+
+```bash
+docker run -d --name sentry-e2e-db -e MARIADB_ROOT_PASSWORD=root -p 127.0.0.1:3306:3306 mariadb:11
+
+# Install the shop into tests/e2e/shop, SHOPWARE_VERSION defaults to 6.7.*
+DATABASE_URL=mysql://root:root@127.0.0.1:3306/shopware tests/e2e/setup.sh
+
+cd tests/e2e
+npm ci
+npx playwright install chromium
+npm test
+# With the deferred storefront SDK
+E2E_DEFER=1 npm test
+```
+
+The bundle is symlinked into the shop, so changes are picked up without running `setup.sh` again. Run
+`tests/e2e/shop/bin/console cache:clear` after changing templates or the container configuration.
+
 ## Pictures
 
 ![img](https://i.imgur.com/KUwUkxA.png)
