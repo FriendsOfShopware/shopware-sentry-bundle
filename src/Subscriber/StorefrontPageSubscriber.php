@@ -38,6 +38,7 @@ class StorefrontPageSubscriber implements EventSubscriberInterface
         private readonly array $httpCacheInvalidationStates,
         private readonly array $allowUrls,
         private readonly array $denyUrls,
+        private readonly bool $defer,
     ) {}
 
     public static function getSubscribedEvents(): array
@@ -65,6 +66,7 @@ class StorefrontPageSubscriber implements EventSubscriberInterface
 
         $event->setParameter('sentry', [
             'dsn' => $this->sentryOptions->getDsn(),
+            'defer' => $this->defer,
             'javascript_src' => sprintf('https://browser.sentry-cdn.com/%s/%s', $this->javascriptSdkVersion, $jsFile),
             'replay_recording' => [
                 'enabled' => $this->replayRecordingEnabled,

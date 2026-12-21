@@ -32,6 +32,7 @@ class Configuration implements ConfigurationInterface
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->booleanNode('enabled')->defaultFalse()->end()
+                        ->booleanNode('defer')->defaultFalse()->end()
                         ->arrayNode('allowUrls')
                             ->scalarPrototype()->end()
                         ->end()

@@ -79,6 +79,8 @@ frosh_sentry:
     storefront:
         # optional: if you want track errors occurs within the browser (javascript/cors/csp)
         enabled: true
+        # optional: load the Sentry SDK with `defer`, so it does not block rendering. See "Deferred loading" below.
+        defer: false
         # optional: if you want track errors only on specific urls/hosts
         allowUrls:
           - '"https://example.com"'
@@ -126,6 +128,16 @@ like account, cart and checkout still do.
 The customer number is personal data and is transferred to Sentry. Before you enable it, make sure you have a legal
 basis for it, mention it in your privacy policy, have a data processing agreement with Sentry (or host Sentry
 yourself) and choose a suitable data retention.
+
+### Deferred loading
+
+By default, the Sentry SDK is loaded as a blocking script in the `<head>`, so errors are captured from the very start of
+the page. With `storefront.defer: true`, the SDK is loaded with `defer` and does not block rendering anymore. Sentry is
+initialized as soon as the SDK has loaded, before Shopware's own deferred storefront JavaScript runs, so errors in it
+are still captured. Errors in inline or blocking scripts that run while the page is parsed are not captured, and
+`window.Sentry` is not available to them.
+
+`async` is not supported, as it does not guarantee that Sentry is initialized before the storefront JavaScript runs.
 
 ### Ignored exceptions
 
