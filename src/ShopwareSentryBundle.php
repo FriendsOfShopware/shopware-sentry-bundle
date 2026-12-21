@@ -9,6 +9,7 @@ use Frosh\SentryBundle\Listener\FixRequestUrlListener;
 use Frosh\SentryBundle\Listener\SalesChannelContextListener;
 use Frosh\SentryBundle\Subscriber\FilterShopwareExceptionIgnoresSubscriber;
 use Frosh\SentryBundle\Subscriber\FlowLogSubscriber;
+use Frosh\SentryBundle\Subscriber\MailFailedSubscriber;
 use Frosh\SentryBundle\Subscriber\ScheduledTaskSubscriber;
 use Shopware\Core\Framework\Bundle;
 use Shopware\Core\System\SalesChannel\Event\SalesChannelContextCreatedEvent;
@@ -62,6 +63,11 @@ class ShopwareSentryBundle extends Bundle
 
         $container
             ->register(FlowLogSubscriber::class)
+            ->addTag('kernel.event_subscriber');
+
+        $container
+            ->register(MailFailedSubscriber::class)
+            ->addArgument('%kernel.shopware_version%')
             ->addTag('kernel.event_subscriber');
 
         $container->addCompilerPass(new CompilerPass\ExceptionConfigCompilerPass());
